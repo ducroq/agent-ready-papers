@@ -1,6 +1,6 @@
 # Agent-Ready Papers
 
-**Status: development stopped 2026-11-17.** The engineer may still use the framework to write their own papers; reviewing others' papers was judged disappointing and is not pursued. The rows below for releases, new hypotheses and DR decisions are suspended. No session-start drift check: the framework is frozen and adopts no further companion releases (v1.53.0 is not adopted). "Continue": `memory/MEMORY.md`, NEXT SESSION.
+**Status: development stopped 2026-11-17.** The engineer may still use the framework to write their own papers; reviewing others' papers was judged disappointing and is not pursued. Releases, new hypotheses and new DRs are suspended. No session-start drift check: the framework is frozen and adopts no further companion releases (v1.53.0 is not adopted). "Continue": `memory/MEMORY.md`, NEXT SESSION.
 
 Verification infrastructure for AI-augmented academic and structured non-fiction writing: templates, quality gates and session continuity that catch hallucinated citations, confidence inflation, argument-quality gaps and calculation errors. It covers academic papers, speculative-design / voice-driven non-fiction (DR-010) and decision-support artefacts (DR-012).
 
@@ -16,23 +16,15 @@ Verification infrastructure for AI-augmented academic and structured non-fiction
 | Picking up where the last session left off | `memory/MEMORY.md`: the index only, not the topic files it lists. Nothing else loads it, so keep this row first. |
 | Working on Paper 1 (Perspective) | `papers/perspective/CLAUDE.md` |
 | Making scope or methodology decisions | `decisions/`. `make dr-status` lists each DR's status; only Accepted DRs bind. <!-- verify: cd "$(git rev-parse --show-toplevel)" && n=$(ls decisions/DR-*.md \| wc -l); echo "decisions/ holds $n DR files"; [ "$n" -eq 34 ] \|\| { echo "CLAIM REFUTED: expected 34"; exit 1; } --> |
-| Template / DR / verification-gate design work | `memory/dead-ends.md`: proposals already concluded as don't-retry |
 | Adding or verifying literature sources | `literature/README.md` |
 | Checking a registry or bibliography | `make coverage` (`python -m tools.coverage <registry> --strict` enforces the thresholds and the P0 floor), `make check-dois`, `make verify-bib`, `make check-registry`. A resolving DOI is not a correct entry; these tools check consistency, never whether a tier is the right one. Flags and limits: `tools/README.md`. |
 | Claims, gates, confidence calibration | `docs/framework-summary.md` (templates remain normative) |
 | What a threshold means | `docs/THRESHOLDS.md` |
-| What's on the backlog | By velocity, no single file: `memory/priorities.md` (near-term), each DR's *Open Questions* (long-burn), `papers/<name>/backlog.md` (paper-scoped) |
 | Stuck or debugging | `memory/gotcha-log.md` (entry format in its header), then `command grep -r` over `memory/` (topic files and `archive/`; Claude Code's `grep -r` from the repo root skips gitignored paths). Counts: `make gotcha-stats`, never quoted. |
-| Placing a bet whose evidence lives in the future | `memory/hypothesis-log.md` (framework-public ones: `vv/hypothesis-log.md`). `/curate` surfaces due items. Papers copy `templates/hypothesis-log.md`. Did we ever test X: `vv/experiments/`. |
 | Creating a new paper project | `templates/CLAUDE.md` |
-| Multi-session work | `templates/work-item.md`: save in `docs/work-items/`, pointer in `memory/MEMORY.md` |
 | Running a portable agent-role prompt | `agents/` (equation checker, peer reviewer); works in any agent |
-| Using an agent other than Claude Code | `docs/non-claude-setup.md` |
-| Wiring a check into the edit loop | `docs/verification-hooks.md` |
 | Before committing | `/review-changes` (user-global). This repo's half is `.claude/review-profile.md`, and the skill stops without it; `make check-profile` checks its invariants. |
 | Ending a session | `/curate` (user-global) |
-| Monthly or after restructuring | `/audit-context` (user-global) |
-| Evidence for [augmented-engineering](https://github.com/ducroq/augmented-engineering)'s four patterns (verification findings, context architecture, reproduce-don't-assess, LLM behaviour) | File an issue there: the pattern, quantified results, the claims it supports |
 
 ## Hard Constraints
 
@@ -81,12 +73,6 @@ agent-ready-papers/
 | `papers/perspective/vv/claims/claim_registry.md` | Paper 1 claim registry |
 | `decisions/DR-027_toulmin-whetten-verification-model.md` | Most consequential DR: the verification model (claims recorded by what they say and rest on; supersedes DR-004's types) |
 | `docs/glossary.md` | The framework's terms, from Toulmin, Whetten and their home sources (normative, DR-027) |
-| `decisions/DR-006_publication-roadmap.md` | Publication sequencing (Papers 1-3) |
-| `UPGRADING.md` | Per-version adopter actions: a required release artifact |
-
-## Not shipped
-
-Gitignored or user-global files an adopter supplies (review profile, `/release`, the global skills, `memory/`, `audits/`, `docs/work-items/`): [README, *What this repository does not ship*](README.md#what-this-repository-does-not-ship).
 
 ## How to Work Here
 
