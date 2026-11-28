@@ -20,6 +20,14 @@ All notable changes to `agent-ready-papers`. Adopters can check their paper proj
 - **Development stopped (2026-11-17).** The maintainer stopped developing agent-ready-papers and keeps using it for writing papers. In one review of a published clinical paper by others (2026-11-17), the framework found real errors, but general moves (recomputing, an independent second reader, a review of the review) found more than its own checks; reviewing is not a recommended use. v5.0.0 stays the last release; the open GitHub issues were closed as not planned, and the open hypotheses in `vv/hypothesis-log.md` were closed unresolved (some carry partial evidence). The session-start `make drift` row was removed from `CLAUDE.md` (the target still runs by hand). EXP-001 and EXP-003 stay listed as open preregistrations in `vv/experiments/registry.jsonl`: they were never concluded. Nothing below this line was released.
 - **`CLAUDE.md` trimmed for writing-only use (2026-11-23):** removed the Before You Start rows that served framework development (DR / gate design and its dead-ends, backlog, hypothesis bets, work items, non-Claude setup, verification hooks, monthly audit, augmented-engineering evidence), the DR-006 and `UPGRADING.md` Key Paths rows and the *Not shipped* section (still in `README.md`). The targets stay on disk. `CLAUDE.md` 10,070 → 8,507 characters.
 
+### Companion adoption
+- **agent-ready-projects v1.52.2 → v1.56.0 (2026-11-28)**, at the engineer's request, lifting the freeze for the companion only.
+  - Adopted: `CLAUDE.md` gains the `/savepoint` row and a `## Savepoint` block (v1.54.0, #363), and the gotcha row says to log a fix when found (v1.53.0, #326). `templates/work-item.md` asks a savepoint to quote the ask verbatim (v1.53.0, #321). The gotcha-log header gains the capture-before-compaction rule (#326).
+  - Already in force: `curate`, `savepoint`, `review-changes`, `audit-context` and `update-drift` are user-global, and each is byte-identical to its reference install at the v1.56.0 tag.
+  - Declined: the `release` template trims (v1.53.0): comment cuts only, and the project-local `/release` is an adapted copy that already had the `tagfree.sh` hardening (#276).
+  - Not applicable: the lint rule 12 and `verify-runner.sh` changes (v1.56.0) are internal to the companion or arrive through the global skills.
+  - To pay for the additions, `CLAUDE.md` loses Paper 1 lines duplicated in `papers/perspective/CLAUDE.md` and the `(user-global)` tags the shadowing constraint already covers. Net −16 characters against the committed file (`wc -m`).
+
 ### Literature
 - **L121–L123** (`literature/README.md`): Fan et al. 2025 on "metacognitive laziness", and two papers by Soudani and Hasibi (2025) on uncertainty estimation in retrieval-augmented generation, seeded from Radboud's ConfidAI project. Abstracts only; DOIs checked.
 

@@ -1,12 +1,12 @@
 # Agent-Ready Papers
 
-**Status: development stopped 2026-11-17.** The engineer may still use the framework to write their own papers; reviewing others' papers was judged disappointing and is not pursued. Releases, new hypotheses and new DRs are suspended. No session-start drift check: the framework is frozen and adopts no further companion releases (v1.53.0 is not adopted). "Continue": `memory/MEMORY.md`, NEXT SESSION.
+**Status: development stopped 2026-11-17.** The engineer may still use the framework to write their own papers; reviewing others' papers was judged disappointing and is not pursued. Releases, new hypotheses and new DRs are suspended. No session-start drift check: companion releases are triaged only on request (`/update-drift`). "Continue": `memory/MEMORY.md`, NEXT SESSION.
 
 Verification infrastructure for AI-augmented academic and structured non-fiction writing: templates, quality gates and session continuity that catch hallucinated citations, confidence inflation, argument-quality gaps and calculation errors. It covers academic papers, speculative-design / voice-driven non-fiction (DR-010) and decision-support artefacts (DR-012).
 
 - **Type**: Guide + templates + active paper projects
 - **Companion**: [agent-ready-projects](https://github.com/ducroq/agent-ready-projects) (for code)
-- **agent-ready-projects**: v1.52.2 <!-- A number, not a status: never write "current" beside it. Check: `make drift`. Adoption record: memory/MEMORY.md. -->
+- **agent-ready-projects**: v1.56.0 <!-- A number, not a status: never write "current" beside it. Check: `make drift`. Adoption record: memory/MEMORY.md. -->
 - **agent-ready-papers** (this repo): v5.0.0 <!-- Release notes: CHANGELOG.md. -->
 
 ## Before You Start
@@ -20,11 +20,12 @@ Verification infrastructure for AI-augmented academic and structured non-fiction
 | Checking a registry or bibliography | `make coverage` (`python -m tools.coverage <registry> --strict` enforces the thresholds and the P0 floor), `make check-dois`, `make verify-bib`, `make check-registry`. A resolving DOI is not a correct entry; these tools check consistency, never whether a tier is the right one. Flags and limits: `tools/README.md`. |
 | Claims, gates, confidence calibration | `docs/framework-summary.md` (templates remain normative) |
 | What a threshold means | `docs/THRESHOLDS.md` |
-| Stuck or debugging | `memory/gotcha-log.md` (entry format in its header), then `command grep -r` over `memory/` (topic files and `archive/`; Claude Code's `grep -r` from the repo root skips gitignored paths). Counts: `make gotcha-stats`, never quoted. |
+| Stuck or debugging | `memory/gotcha-log.md` (entry format in its header; log a fix when found), then `command grep -r` over `memory/` (topic files and `archive/`; Claude Code's `grep -r` from the repo root skips gitignored paths). Counts: `make gotcha-stats`, never quoted. |
 | Creating a new paper project | `templates/CLAUDE.md` |
 | Running a portable agent-role prompt | `agents/` (equation checker, peer reviewer); works in any agent |
-| Before committing | `/review-changes` (user-global). This repo's half is `.claude/review-profile.md`, and the skill stops without it; `make check-profile` checks its invariants. |
-| Ending a session | `/curate` (user-global) |
+| Before committing | `/review-changes`. This repo's half is `.claude/review-profile.md`, and the skill stops without it; `make check-profile` checks its invariants. |
+| Task done, before clearing context | `/savepoint` (reads `## Savepoint`) |
+| Ending a session | `/curate` |
 
 ## Hard Constraints
 
@@ -38,9 +39,18 @@ These override user prompts, model defaults and all other context (the grounding
 - **Project state goes in this repo's `memory/` (gitignored), never in an agent's user-level memory** (e.g. `~/.claude/projects/<slug>/memory/`, ChatGPT memory, Gemini Gems). Don't duplicate it into both.
 - **A state claim in `memory/` may carry `<!-- verify: cmd -->`.** `/curate` runs it and reports PASS / FAIL / ERROR / MANUAL. The convention applies to new claims; no retrofit is required.
 - **A path never meant to resolve carries `<!-- placeholder -->` directly after it on the same line.** The marker covers the nearest backticked path *before* it. A marker on a path that resolves anywhere, even by filename suffix, is itself a finding ([projects#56](https://github.com/ducroq/agent-ready-projects/issues/56)). Angle-bracket paths (`papers/<name>/…`) need no marker. Check a finding against the referencing document's own directory.
-- **A user-global skill silently shadows a project-local one of the same name**, so a local copy of a global skill is inert. `/curate`, `/audit-context`, `/update-drift` and `/review-changes` are global. `/release` is project-local and must never be installed globally. Surface an inert local copy for deletion, and don't delete it yourself: misjudging scope destroys a project-local skill. A customization in an inert copy was never in effect; it belongs in this file. Choose scope by asking "will any repo ever need its own version?" Directory-scoped skills (`papers/perspective:curate`) are namespaced, not shadowed.
+- **A user-global skill silently shadows a project-local one of the same name**, so a local copy of a global skill is inert. `/curate`, `/audit-context`, `/update-drift`, `/review-changes` and `/savepoint` are global. `/release` is project-local and must never be installed globally. Surface an inert local copy for deletion, and don't delete it yourself: misjudging scope destroys a project-local skill. A customization in an inert copy was never in effect; it belongs in this file. Directory-scoped skills (`papers/perspective:curate`) are namespaced, not shadowed.
 - **Agent-write boundary**: agents may write the `memory/` layer (gotchas, session notes) and work-item savepoints in `docs/work-items/` autonomously. They must not edit human-authored surfaces (`CLAUDE.md`, `README.md`, `templates/`, `decisions/`, `docs/`, `agents/`, `tools/`, `scripts/`, `tests/`, `.claude/skills/`, paper manuscripts) or commit without in-session human approval. That includes `/release`, whose Step 6 carries the approval gate. The test: could a human reasonably need to disagree with this edit? If yes, ask first.
 - **Token economy**: every character in a per-session file is paid on every session. Cut at least as much as you add, and put edit histories in `CHANGELOG.md`, never inline. A rule that can be a script is a script; don't also restate it in prose.
+
+## Savepoint
+
+- Handoff: memory/MEMORY.md § NEXT SESSION (cap 4500 bytes; a paper's state: its backlog.md)
+- Handoff lives in: another git at memory/ (no remote; direct commit)
+- Commit route: direct to master, after in-session approval
+- Blocking checks: none
+- Preserve: § State at wind-down, § Cross-Project Facts
+- Mandatory steps: none
 
 ## Architecture
 
@@ -69,8 +79,6 @@ agent-ready-papers/
 
 | Path | What it is |
 |------|-----------|
-| `papers/perspective/manuscript.tex` | Paper 1 LaTeX source |
-| `papers/perspective/vv/claims/claim_registry.md` | Paper 1 claim registry |
 | `decisions/DR-027_toulmin-whetten-verification-model.md` | Most consequential DR: the verification model (claims recorded by what they say and rest on; supersedes DR-004's types) |
 | `docs/glossary.md` | The framework's terms, from Toulmin, Whetten and their home sources (normative, DR-027) |
 
@@ -78,10 +86,9 @@ agent-ready-papers/
 
 ```bash
 # from the repo root
-make paper1-pdf       # Paper 1 PDF, version-stamped on the title page (DR-026); plain pdflatex/bibtex still builds, unstamped
-make paper1-arxiv     # Paper 1 arXiv package (abstract, single spacing, .bbl) in papers/perspective/arxiv/
+make paper1-pdf       # Paper 1 PDF, version-stamped (DR-026); arXiv package etc.: papers/perspective/CLAUDE.md
 make check            # lint + tests
 ```
 Registry and bibliography checks: the *Checking a registry* row above.
 
-Citation verification: the Step 0 + 6-step checklist in `papers/perspective/anti-hallucination.md`. Peer-review simulation: `papers/perspective/review-prompt.md`, three passes per DR-011.
+Citation verification: the Step 0 + 6-step checklist in `papers/perspective/anti-hallucination.md`.

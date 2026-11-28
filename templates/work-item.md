@@ -47,7 +47,8 @@
 
      Keep this concrete. "Working on X" is not a savepoint. "Section 3
      drafted, claim registry updated, but S3-4 calculation still fails
-     verification" IS a savepoint.
+     verification" IS a savepoint. Quote the ask the next step serves
+     verbatim from the user's message, dated: a paraphrase drifts across resets.
 
      The memory index's "Current State" section tracks active work items
      as one-line pointers. If the index and this file disagree about
