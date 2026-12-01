@@ -2,7 +2,7 @@
 
 **Status: development stopped 2026-11-17.** The engineer may still use the framework to write their own papers; reviewing others' papers was judged disappointing and is not pursued. Releases, new hypotheses and new DRs are suspended. No session-start drift check: companion releases are triaged only on request (`/update-drift`). "Continue": `memory/MEMORY.md`, NEXT SESSION.
 
-Verification infrastructure for AI-augmented academic and structured non-fiction writing: templates, quality gates and session continuity that catch hallucinated citations, confidence inflation, argument-quality gaps and calculation errors. It covers academic papers, speculative-design / voice-driven non-fiction (DR-010) and decision-support artefacts (DR-012).
+Verification infrastructure for AI-augmented academic and structured non-fiction writing: templates, quality gates and session continuity that catch hallucinated citations, confidence inflation, argument-quality gaps and calculation errors. It covers academic papers, speculative-design / voice-driven non-fiction (DR-010) and decision-support artefacts (DR-012). Its second strand is voice development for automated writing; the voices now live in `~/repos/voice`.
 
 - **Type**: Guide + templates + active paper projects
 - **Companion**: [agent-ready-projects](https://github.com/ducroq/agent-ready-projects) (for code)
@@ -16,6 +16,7 @@ Verification infrastructure for AI-augmented academic and structured non-fiction
 | Picking up where the last session left off | `memory/MEMORY.md`: the index only, not the topic files it lists. Nothing else loads it, so keep this row first. |
 | Working on Paper 1 (Perspective) | `papers/perspective/CLAUDE.md` |
 | Making scope or methodology decisions | `decisions/`. `make dr-status` lists each DR's status; only Accepted DRs bind. <!-- verify: cd "$(git rev-parse --show-toplevel)" && n=$(ls decisions/DR-*.md \| wc -l); echo "decisions/ holds $n DR files"; [ "$n" -eq 34 ] \|\| { echo "CLAIM REFUTED: expected 34"; exit 1; } --> |
+| Writing prose a reader sees | House voice `~/repos/voice/house.md` (separate private repo, used across repos): the whole profile, not only what `make formula-scan FILE=<path>` (advisory, DR-022) counts. Tier language still wins. |
 | Adding or verifying literature sources | `literature/README.md` |
 | Checking a registry or bibliography | `make coverage` (`python -m tools.coverage <registry> --strict` enforces the thresholds and the P0 floor), `make check-dois`, `make verify-bib`, `make check-registry`. A resolving DOI is not a correct entry; these tools check consistency, never whether a tier is the right one. Flags and limits: `tools/README.md`. |
 | Claims, gates, confidence calibration | `docs/framework-summary.md` (templates remain normative) |
