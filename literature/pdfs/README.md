@@ -12,7 +12,7 @@ One rule: **the PDF basename equals the source-note basename.** `sources/<slug>.
 
 Consequence for adopters and for future sessions: **this directory will be empty on a fresh clone.** Source notes must therefore stand on their own — never write a note that depends on the PDF being present, and put every figure the note relies on *in the note*.
 
-## Current contents (2026-09-14)
+## Fetched 2026-09-14
 
 | File | L# | Note |
 |------|----|------|
@@ -25,6 +25,22 @@ Consequence for adopters and for future sessions: **this directory will be empty
 | `zhou-yu-2026.pdf` | L61 | |
 
 Each was fetched from arXiv on 2026-09-14. ⚠ **"Verified against its title page" is not true of all of them** and was an unmeasured absolute: `rao-callison-burch-2026.pdf` genuinely was (the row above records what the title page says), while `kim-yang-2026-trace.md` records its identity as confirmed via *PDF metadata title*, not the title page. Say per-row what was actually checked; the blanket claim was refuted by a row in its own table.
+
+## Added 2026-12-14
+
+Supplied by the engineer; renamed to the note's slug. The main text of each was read (exceptions, such as image-only figures or online supplements, are named in each note), and every page-cited quote in its note was string-matched against the cited page of the PDF's text layer on 2026-12-14. Not yet listed in the index `../README.md` nor given L numbers; until they are, the opening line of this file does not hold for these nine.
+
+| File | L# | Note |
+|------|----|------|
+| `cordero-2026-value-aligned-ai-tools.pdf` | — | |
+| `hermans-gyldensted-2019-elements.pdf` | — | |
+| `lough-mcintyre-2023-systematic-review.pdf` | — | |
+| `mack-maurer-2026-how-constructive.pdf` | — | |
+| `mcintyre-2017-solutions-journalism.pdf` | — | |
+| `mcintyre-2019-solution-information.pdf` | — | |
+| `mcintyre-lough-2021-operationalization.pdf` | — | |
+| `miller-shin-cox-2025-rigors.pdf` | — | |
+| `thier-namkoong-2023-components.pdf` | — | |
 
 ## Not obtainable
 
