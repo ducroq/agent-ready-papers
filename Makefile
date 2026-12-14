@@ -1,4 +1,4 @@
-.PHONY: test lint format check coverage check-dois check-metadata verify-bib check-registry formula-scan preservation-check check-experiments drift dr-status gotcha-stats check-counts read-surface check-profile paper1-pdf paper1-arxiv
+.PHONY: test lint format check coverage check-dois check-metadata verify-bib check-registry formula-scan process-scan preservation-check check-experiments drift dr-status gotcha-stats check-counts read-surface check-profile paper1-pdf paper1-arxiv
 
 test:  ## Run tests
 	pytest tests/ -x -q
@@ -34,6 +34,10 @@ check-registry:  ## Registry/manuscript internal consistency for Paper 1
 HOUSE_WORDS ?= vv/house-words.txt
 formula-scan:  ## Advisory formula/readability locator (PROPOSED, DR-022); FILE=<path>, default Paper 1; HOUSE_WORDS=<list>, HOUSE_WORDS= for none
 	python extensions/formula_scan.py "$(or $(FILE),papers/perspective/manuscript.tex)" $(if $(HOUSE_WORDS),--house-words "$(HOUSE_WORDS)")
+
+process-scan:  ## Advisory process-talk locator (PROPOSED): hashes, version pins, pending markers, reviewer and session names, paths, drafting history; FILE=<path>
+	@[ -n "$(FILE)" ] || { echo "usage: make process-scan FILE=<path>"; exit 2; }
+	python extensions/process_scan.py "$(FILE)"
 
 preservation-check:  ## Did a translation keep numbers and certainty? (PROPOSED, DR-023); SRC=<source> TRN=<translation> [LINK=<source link>]
 	@[ -n "$(SRC)" ] && [ -n "$(TRN)" ] || { echo "usage: make preservation-check SRC=<source> TRN=<translation> [LINK=<source link>]"; exit 2; }
