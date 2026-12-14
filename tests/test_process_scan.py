@@ -59,3 +59,38 @@ def test_main_reads_file_and_exits_zero(tmp_path, capsys):
 
 def test_main_unreadable_file_exits_two(tmp_path):
     assert ps.main([str(tmp_path / "missing.md")]) == 2
+
+
+def _meta(text):
+    return [h for h in ps.scan(text) if h[1] == "meta"]
+
+
+def test_meta_catches_the_struck_plain_words_opening():
+    text = (
+        "This paper reports two instruments, and each result names its own: the checks of its "
+        "second part ran under a pipeline's earlier codebook, partly ruled after model votes were "
+        "seen, and the rulebook its first part describes is frozen but has not yet been read by the model jury."
+    )
+    hits = _meta(text)
+    assert len(hits) == 1
+    assert "This paper reports" in hits[0][2] and "has not yet been read" in hits[0][2]
+
+
+def test_meta_catches_history_and_waiting():
+    assert _meta("The rulebook was written on 14 December 2026 and frozen the same day.")
+    assert _meta("Freezing waits on the prompt.")
+    assert _meta("The promise was narrowed to an improvement after five reviews.")
+
+
+def test_meta_leaves_method_and_findings_alone():
+    text = (
+        "A jury of five language models applies the rules. Each test article has an answer fixed "
+        "when it is written. The articles come from three months of the stream (August to October 2026)."
+    )
+    assert _meta(text) == []
+
+
+def test_meta_reports_the_whole_sentence_once():
+    text = "Plain first sentence. This paper reports a case. Plain last sentence."
+    hits = _meta(text)
+    assert len(hits) == 1 and hits[0][3] == "This paper reports a case."

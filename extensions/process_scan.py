@@ -20,6 +20,14 @@ Kinds:
   path      a backticked path with a slash or a file extension
   story     drafting-history phrases: "was reviewed", "a review found",
             "the reviewers", "we found while", "after the review", "this draft"
+  meta      a sentence in plain words about the paper itself or the history of
+            its instrument, shown whole: the text describing itself ("this
+            paper reports", "each result names its own"), what was done when
+            ("partly ruled after votes were seen", "written on 14 December"),
+            what has not happened yet ("has not yet been read", "has no result
+            yet", "waits on"), and changes between versions ("an earlier
+            draft", "was narrowed to"). Cue phrases, so it misses some and
+            flags some honest method sentences; the author decides.
 
 Fenced code blocks, HTML comments and everything from a References heading on
 are skipped. Lines inside a header block in italics (a draft's working note)
@@ -71,6 +79,35 @@ PATTERNS: dict[str, list[re.Pattern[str]]] = {
     ],
 }
 
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+META: list[re.Pattern[str]] = [
+    # the text describing itself
+    re.compile(r"\bthis (paper|article|study|draft|section|note) (reports|describes|names|presents|"
+               r"rests|keeps|uses|records|states|has|is built|was|offers|proposes)\b", re.I),
+    re.compile(r"\b(each|every) (result|figure|claim|number) names\b", re.I),
+    re.compile(r"\b(names|name) (its|their) own\b", re.I),
+    re.compile(r"\bthe paper'?s? (own )?(history|drafts?|versions?)\b", re.I),
+    # what was done when, to the instrument
+    re.compile(r"\b(ruled|settled|changed|written|added|decided|frozen|reworded) after\b", re.I),
+    re.compile(r"\bafter (jury|model|the) (votes|rows|output|reads?) (were|was|had been) seen\b", re.I),
+    re.compile(r"\b(written|frozen|ruled|reviewed|built|drafted) on \d{1,2} (" + MONTHS + r")( \d{4})?\b", re.I),
+    re.compile(r"\bthe same (day|afternoon|morning|evening|week)\b", re.I),
+    re.compile(r"\bin one (day|afternoon)\b", re.I),
+    # what has not happened yet
+    re.compile(r"\bha(s|ve) not (yet )?(been )?(read|run|applied|tested|written|drawn|computed|reported|frozen)\b", re.I),
+    re.compile(r"\bnot yet (read|run|applied|tested|written|drawn|computed|reported|frozen|available)\b", re.I),
+    re.compile(r"\bha(s|ve) no (jury )?results? yet\b", re.I),
+    re.compile(r"\b(waits|wait|waiting) (on|for)\b", re.I),
+    re.compile(r"\b(is|are) (to be|still to be) (written|drawn|computed|built|run|released|added)\b", re.I),
+    # changes between versions
+    re.compile(r"\b(an |the )?(earlier|previous|first|later|next) (draft|version|round|read)s?\b", re.I),
+    re.compile(r"\bwas (narrowed|widened|softened|lowered|raised|renamed|moved|replaced|rewritten|reworded) (to|into|by|from)\b", re.I),
+    re.compile(r"\b(then|later) (we|the rule writer|the owner|a reviewer)\b", re.I),
+]
+SENTENCE_END = re.compile(r"(?<=[.!?])\s+(?=[A-Z*\[(])")
+
+KINDS = [*PATTERNS, "meta"]
+
 REFERENCES = re.compile(r"^\s*(#+\s*|\\section\*?\{)\s*(References|Bibliography)\b", re.I)
 
 
@@ -101,6 +138,10 @@ def scan(text: str) -> list[tuple[int, str, str, str]]:
             for p in pats:
                 for m in p.finditer(body):
                     hits.append((n, kind, m.group(0), line.strip()))
+        for sent in SENTENCE_END.split(body):
+            cues = [m.group(0) for p in META for m in p.finditer(sent)]
+            if cues:
+                hits.append((n, "meta", "; ".join(dict.fromkeys(cues)), sent.strip()))
     return hits
 
 
@@ -120,18 +161,19 @@ def main(argv: list[str] | None = None) -> int:
         print("No process talk located. Reading is still the only check for the plain-words story.")
         return 0
     print("| Kind | Flags | Lines |\n|---|---|---|")
-    for kind in PATTERNS:
+    for kind in KINDS:
         ks = [h for h in hits if h[1] == kind]
         if ks:
             lines = sorted({h[0] for h in ks})
             print(f"| {kind} | {len(ks)} | {', '.join(map(str, lines[:20]))}{' ...' if len(lines) > 20 else ''} |")
-    for kind in PATTERNS:
+    for kind in KINDS:
         ks = [h for h in hits if h[1] == kind]
         if not ks:
             continue
         print(f"\n## {kind}\n")
         for n, _, match, line in ks[: a.max]:
-            snippet = line if len(line) <= 110 else line[:107] + "..."
+            width = 400 if kind == "meta" else 110
+            snippet = line if len(line) <= width else line[: width - 3] + "..."
             print(f"- {n}: `{match}`: {snippet}")
         if len(ks) > a.max:
             print(f"- ... {len(ks) - a.max} more")
