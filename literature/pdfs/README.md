@@ -42,6 +42,21 @@ Supplied by the engineer; renamed to the note's slug. The main text of each was 
 | `miller-shin-cox-2025-rigors.pdf` | — | |
 | `thier-namkoong-2023-components.pdf` | — | |
 
+## Added 2026-12-16
+
+Supplied by the engineer; renamed. Not yet in the index `../README.md`, no L numbers. Two have a source note, and what was read is stated there. The other six have no note.
+
+| File | L# | Note |
+|------|----|------|
+| `djerf-pierre-ekstrom-2025-practice.pdf` | — | Source note |
+| `li-2023-role-performance.pdf` | — | Source note |
+| `aitamurto-varma-2018-constructive-role.pdf` | — | |
+| `amiel-powers-2019-trojan-horse.pdf` | — | |
+| `fleerackers-2025-amplifying.pdf` | — | |
+| `livio-2026-power-pitfalls.pdf` | — | |
+| `nelson-dahmen-2025-funders.pdf` | — | |
+| `vochocova-2026-good-news.pdf` | — | |
+
 ## Not obtainable
 
 | Source | L# | Why |
