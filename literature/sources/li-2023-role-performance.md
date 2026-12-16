@@ -7,7 +7,7 @@
 - **Venue:** *Journalism Practice* (Taylor & Francis), 17(7), 1445-1464; peer-reviewed; not open access
 - **DOI:** [10.1080/17512786.2021.1990787](https://doi.org/10.1080/17512786.2021.1990787)
 - **Checked:** 2026-12-16. Cover page read; title, author and DOI match the OpenAlex record, which gives the volume and pages.
-- **Read:** method to conclusion (PDF pp. 8-16) and the reliability appendix (p. 21), by Claude (Anthropic), 2026-12-16. Not read: introduction and literature review.
+- **Read:** the whole text except the reference list, by Claude (Anthropic), 2026-12-16.
 
 ## Summary
 Quantitative content analysis of 395 COVID-19 stories from 25 countries and regions, taken from the collection on the Solutions Journalism Network (SJN) website. Each story is coded for 11 attributes of solutions journalism and 39 indicators of journalistic roles. Most stories met most attributes; limitations and a teachable lesson were the weakest of the core ones. Interventionist, facilitator and civic roles were present. The indicators for the watchdog, service and infotainment roles were mostly absent and were dropped from the analysis.
